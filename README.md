@@ -28,7 +28,7 @@
 | **YouTube Music** | `v9.35.54` <!-- app-version:youtube-music --> | `Morphe v2.5.0` <!-- patch-version:youtube-music --> | `2026-12-09 15:22 UTC` <!-- timestamp:youtube-music --> | Audio ad blocking, background playback, lossless audio support | [Jump to Downloads](#2--youtube-music) |
 | **YouTube Music (Audio Whitelist)** | `v9.35.54` <!-- app-version:youtube-music-whitelist --> | `Morphe v2.5.0` <!-- patch-version:youtube-music-whitelist --> | `2026-12-09 15:22 UTC` <!-- timestamp:youtube-music-whitelist --> | Renamed packages to unlock system Dolby Atmos & Dirac audio engines | [Jump to Downloads](#-oneplus--oppo--realme-audio-enhancement) |
 | **Instagram** | `v456.0.0.53.78` <!-- app-version:instagram --> | `Piko v3.12.0` <!-- patch-version:instagram --> | `2026-12-11 11:43 UTC` <!-- timestamp:instagram --> | Ad-free feed/reels, ghost mode, high-quality media download | [Jump to Downloads](#3--instagram) |
-| **Reddit** | `v2026.40.0` <!-- app-version:reddit --> | `Morphe v2.5.0` <!-- patch-version:reddit --> | `2026-12-09 15:20 UTC` <!-- timestamp:reddit --> | Zero promoted ads, clean UI, video downloader, unlocked fonts | [Jump to Downloads](#4--reddit) |
+| **Reddit** | `v2026.40.0` <!-- app-version:reddit --> | `Morphe v2.5.0` <!-- patch-version:reddit --> | `2026-12-11 11:44 UTC` <!-- timestamp:reddit --> | Zero promoted ads, clean UI, video downloader, unlocked fonts | [Jump to Downloads](#4--reddit) |
 | **Gboard** | `v18.8.3.1022711984` <!-- app-version:gboard --> | `Gboard Patches v5.0.0` <!-- patch-version:gboard --> | `2026-12-09 15:18 UTC` <!-- timestamp:gboard --> | Web Clipboard, long-press editing, symbols, calculator, custom themes, feature unlocks | [Jump to Downloads](#5--gboard) |
 
 ---
@@ -175,7 +175,7 @@ Enhanced Instagram client built with the Morphe MPP pipeline.
 
 ### 4. 🤖 Reddit
 
-> 🕒 **Last Updated:** `2026-12-09 15:20 UTC` <!-- section-timestamp:reddit --> • 📦 **Base App Version:** `v2026.40.0` <!-- section-app-version:reddit --> • 🧩 **Patch Version:** `Morphe v2.5.0` <!-- section-patch-version:reddit -->
+> 🕒 **Last Updated:** `2026-12-11 11:44 UTC` <!-- section-timestamp:reddit --> • 📦 **Base App Version:** `v2026.40.0` <!-- section-app-version:reddit --> • 🧩 **Patch Version:** `Morphe v2.5.0` <!-- section-patch-version:reddit -->
 
 Distraction-free, high-speed Reddit experience.
 
