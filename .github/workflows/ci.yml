@@ -1,10 +1,11 @@
 name: 2. Check new patch
-permissions: write-all
+permissions:
+  contents: write
+
 on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
-
     inputs:
       force_build:
         description: 'Force build all apps regardless of patch timestamp'
@@ -20,17 +21,22 @@ on:
       - 'src/options/**'
       - '.github/workflows/**'
 
+concurrency:
+  group: morphe-check-and-build
+  cancel-in-progress: false
+
 jobs:
   check:
     name: Check new patch releases
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       repository: ${{ github.repository }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     outputs:
-      check_morphe: ${{ steps.check-morphe.outputs.new_patch }}
-      check_instagram: ${{ steps.check-instagram.outputs.new_patch }}
-      check_gboard: ${{ steps.check-gboard.outputs.new_patch }}
-      force_run: ${{ github.event_name == 'push' || github.event.inputs.force_build == 'true' }}
+      apps_to_build: ${{ steps.plan.outputs.apps }}
+      has_updates: ${{ steps.plan.outputs.has_updates }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -39,26 +45,57 @@ jobs:
         id: check-gh
         run: bash src/etc/connection.sh
 
-      - name: Check new patch Morphe (YouTube, Music, Reddit)
+      - name: Check new patch Morphe (YouTube, Reddit, YouTube Music)
         id: check-morphe
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh MorpheApp/morphe-patches latest youtube-morphe.apk
+        run: bash src/etc/ci.sh MorpheApp/morphe-patches latest "youtube-morphe.apk,reddit-morphe.apk,youtube-music-arm64-v8a-morphe.apk"
 
       - name: Check new patch Instagram (Piko MPP)
         id: check-instagram
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh crimera/piko latest instagram-arm64-v8a-morphe.apk
+        run: bash src/etc/ci.sh crimera/piko latest "instagram-arm64-v8a-morphe.apk"
 
       - name: Check new patch Gboard (Gboard-patches)
         id: check-gboard
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh jasonwu1994/Gboard-patches latest gboard-arm64-v8a-morphe.apk
+        run: bash src/etc/ci.sh jasonwu1994/Gboard-patches latest "gboard-arm64-v8a-morphe.apk"
+
+      - name: Plan apps to build
+        id: plan
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: |
+          force="${{ github.event_name == 'push' || github.event.inputs.force_build == 'true' }}"
+          apps=()
+          if [ "$force" = "true" ]; then
+            apps=(1 2 3 4 5)
+            echo "[*] Force build enabled: scheduling all apps (1,2,3,4,5)"
+          else
+            if [ "${{ steps.check-morphe.outputs.new_patch }}" = "1" ]; then
+              apps+=(1 2 3)
+            fi
+            if [ "${{ steps.check-instagram.outputs.new_patch }}" = "1" ]; then
+              apps+=(4)
+            fi
+            if [ "${{ steps.check-gboard.outputs.new_patch }}" = "1" ]; then
+              apps+=(5)
+            fi
+          fi
+          if [ "${#apps[@]}" -gt 0 ]; then
+            joined=$(IFS=','; echo "${apps[*]}")
+            echo "apps=$joined" >> "$GITHUB_OUTPUT"
+            echo "has_updates=true" >> "$GITHUB_OUTPUT"
+            echo "[+] Scheduled app indices: $joined"
+          else
+            echo "apps=" >> "$GITHUB_OUTPUT"
+            echo "has_updates=false" >> "$GITHUB_OUTPUT"
+            echo "[*] All apps are up to date."
+          fi
 
   patch_apps:
     name: Trigger Build Pipeline
     needs: check
-    if: ${{ needs.check.outputs.force_run == 'true' || needs.check.outputs.check_morphe == '1' || needs.check.outputs.check_instagram == '1' || needs.check.outputs.check_gboard == '1' }}
+    if: ${{ needs.check.outputs.has_updates == 'true' }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
-      app: 'all'
+      apps: ${{ needs.check.outputs.apps_to_build }}
