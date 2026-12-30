@@ -1,8 +1,12 @@
 name: 1. Manual Patch
-permissions: write-all
+permissions:
+  contents: write
+
 env:
   repository: ${{ github.repository }}
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -24,103 +28,257 @@ on:
         required: false
         type: string
         default: 'all'
+      apps:
+        required: false
+        type: string
+        default: ''
 
 jobs:
-  patch_morphe:
-    name: Patch Morphe Apps
+  plan:
+    name: Plan build matrix
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+      has_jobs: ${{ steps.set-matrix.outputs.has_jobs }}
+    steps:
+      - name: Determine apps to build
+        id: set-matrix
+        shell: bash
+        run: |
+          raw_apps="${{ inputs.apps }}"
+          target="${{ inputs.app || github.event.inputs.app || 'all' }}"
+          indices=()
+          if [ -n "$raw_apps" ]; then
+            IFS=',' read -r -a parts <<< "$raw_apps"
+            for p in "${parts[@]}"; do
+              p="$(echo "$p" | xargs)"
+              case "$p" in
+                1|2|3|4|5) indices+=("$p") ;;
+                *) echo "::warning::Ignoring unknown app index: $p" ;;
+              esac
+            done
+          else
+            case "$target" in
+              all) indices=(1 2 3 4 5) ;;
+              youtube) indices=(1) ;;
+              reddit) indices=(2) ;;
+              youtube-music) indices=(3) ;;
+              instagram) indices=(4) ;;
+              gboard) indices=(5) ;;
+              *)
+                echo "[-] Unknown target app: $target"
+                exit 1
+                ;;
+            esac
+          fi
+          if [ "${#indices[@]}" -eq 0 ]; then
+            echo "matrix=[]" >> "$GITHUB_OUTPUT"
+            echo "has_jobs=false" >> "$GITHUB_OUTPUT"
+          else
+            json=$(printf '%s\n' "${indices[@]}" | jq -R 'tonumber' | jq -cs 'unique | sort')
+            echo "matrix=$json" >> "$GITHUB_OUTPUT"
+            echo "has_jobs=true" >> "$GITHUB_OUTPUT"
+            echo "[+] Build matrix: $json"
+          fi
+
+  patch_morphe:
+    name: Patch App (${{ matrix.run }})
+    needs: plan
+    if: needs.plan.outputs.has_jobs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        run: [1, 2, 3, 4, 5]
+        run: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
-      - name: Determine if step should run
-        id: filter
+      - name: Resolve app name
+        id: app
+        shell: bash
         run: |
-          target="${{ inputs.app || github.event.inputs.app || 'all' }}"
-          idx="${{ matrix.run }}"
-          should_run="true"
-          if [ "$target" = "youtube" ] && [ "$idx" != "1" ]; then should_run="false"; fi
-          if [ "$target" = "reddit" ] && [ "$idx" != "2" ]; then should_run="false"; fi
-          if [ "$target" = "youtube-music" ] && [ "$idx" != "3" ]; then should_run="false"; fi
-          if [ "$target" = "instagram" ] && [ "$idx" != "4" ]; then should_run="false"; fi
-          if [ "$target" = "gboard" ] && [ "$idx" != "5" ]; then should_run="false"; fi
-          echo "should_run=$should_run" >> $GITHUB_OUTPUT
+          case "${{ matrix.run }}" in
+            1) name="youtube" ;;
+            2) name="reddit" ;;
+            3) name="youtube-music" ;;
+            4) name="instagram" ;;
+            5) name="gboard" ;;
+            *) echo "[-] Invalid matrix index"; exit 1 ;;
+          esac
+          echo "name=$name" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        if: steps.filter.outputs.should_run == 'true'
         uses: actions/checkout@v6.0.2
 
       - name: Preparing to patch
-        if: steps.filter.outputs.should_run == 'true'
         uses: ./.github/actions/preparing
 
       - name: Check github connection
-        if: steps.filter.outputs.should_run == 'true'
         id: check-gh-morphe
         run: bash src/etc/connection.sh
 
       - name: Patch apk
         id: patch-morphe
-        if: steps.filter.outputs.should_run == 'true' && steps.check-gh-morphe.outputs.internet_error == '0'
         run: bash src/build/morphe.sh ${{ matrix.run }}
+
+      - name: Verify built APK artifacts
+        id: verify-apks
+        shell: bash
+        run: |
+          shopt -s nullglob
+          apks=(./release/*.apk)
+          if [ "${#apks[@]}" -eq 0 ]; then
+            echo "[-] Build completed without generating any APKs for ${{ steps.app.outputs.name }}"
+            exit 1
+          fi
+          echo "[+] Built ${#apks[@]} APK(s) for ${{ steps.app.outputs.name }}:"
+          ls -lh ./release/*.apk
+
+      - name: Upload built APKs and metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ steps.app.outputs.name }}
+          path: |
+            ./release/*.apk
+            ./release/metadata/*.env
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish release & update README
+    needs: [plan, patch_morphe]
+    if: always() && needs.plan.outputs.has_jobs == 'true' && needs.patch_morphe.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: morphe-publish-release
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+        with:
+          ref: main
+
+      - name: Fetch uploaded artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: build-*
+          merge-multiple: true
+          path: ./release
+
+      - name: Check downloaded APKs
+        id: check-apks
+        shell: bash
+        run: |
+          shopt -s nullglob
+          apks=(./release/*.apk)
+          if [ "${#apks[@]}" -eq 0 ]; then
+            echo "[-] No APKs succeeded across matrix jobs; skipping release and README updates."
+            echo "has_apks=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "has_apks=true" >> "$GITHUB_OUTPUT"
+          echo "[+] Ready to publish ${#apks[@]} APK(s):"
+          ls -lh ./release/*.apk
 
       - name: Releasing APK files
         id: release-morphe
-        if: steps.filter.outputs.should_run == 'true' && steps.check-gh-morphe.outputs.internet_error == '0'
+        if: steps.check-apks.outputs.has_apks == 'true'
         uses: ./.github/actions/release
 
       - name: Update README with build metadata
-        if: steps.filter.outputs.should_run == 'true' && steps.check-gh-morphe.outputs.internet_error == '0'
+        if: steps.check-apks.outputs.has_apks == 'true' && steps.release-morphe.outcome == 'success'
         shell: bash
         run: |
-          idx="${{ matrix.run }}"
-          app_name=""
-          if [ "$idx" = "1" ]; then app_name="youtube"; fi
-          if [ "$idx" = "2" ]; then app_name="reddit"; fi
-          if [ "$idx" = "3" ]; then app_name="youtube-music"; fi
-          if [ "$idx" = "4" ]; then app_name="instagram"; fi
-          if [ "$idx" = "5" ]; then app_name="gboard"; fi
-
-          if [ -n "$app_name" ]; then
-            meta_file="./release/metadata/$app_name.env"
-            app_ver=""
-            patch_ver=""
-            if [ -f "$meta_file" ]; then
-              # shellcheck disable=SC1090
-              source "$meta_file"
-              app_ver="${APP_VERSION:-}"
-              patch_ver="${PATCH_VERSION:-}"
-            fi
-
-            args=("$app_name")
-            if [ -n "$app_ver" ]; then
-              args+=(--app-version "$app_ver")
-            fi
-            if [ -n "$patch_ver" ]; then
-              args+=(--patch-version "$patch_ver")
-            fi
-
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-
-            for i in {1..10}; do
-              git fetch origin main
-              git reset --hard origin/main
-              python3 src/etc/update_readme_timestamp.py "${args[@]}"
-              if git diff --quiet README.md; then
-                echo "[*] No README changes needed for $app_name."
-                break
-              fi
-              git add README.md
-              if git commit -m "chore(readme): update build metadata for $app_name [skip ci]"; then
-                if git push origin main; then
-                  echo "[+] Successfully pushed README metadata for $app_name"
-                  break
-                fi
-              fi
-              echo "[!] Push collision detected for $app_name, retrying ($i/10)..."
-              sleep $(( (RANDOM % 8) + 3 ))
-            done
+          shopt -s nullglob
+          meta_files=(./release/metadata/*.env)
+          if [ "${#meta_files[@]}" -eq 0 ]; then
+            echo "[*] No metadata files found, skipping README update."
+            exit 0
           fi
 
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          updated_apps=()
+          for meta_file in "${meta_files[@]}"; do
+            app_name="$(basename "$meta_file" .env)"
+            case "$app_name" in
+              youtube|reddit|youtube-music|instagram|gboard) ;;
+              *) continue ;;
+            esac
+            app_ver=""
+            patch_ver=""
+            build_time=""
+            # shellcheck disable=SC1090
+            source "$meta_file"
+            app_ver="${APP_VERSION:-}"
+            patch_ver="${PATCH_VERSION:-}"
+            build_time="${BUILD_TIME:-}"
+
+            args=("$app_name")
+            [ -n "$app_ver" ] && args+=(--app-version "$app_ver")
+            [ -n "$patch_ver" ] && args+=(--patch-version "$patch_ver")
+            [ -n "$build_time" ] && args+=(--timestamp "$build_time")
+
+            if python3 src/etc/update_readme_timestamp.py "${args[@]}"; then
+              updated_apps+=("$app_name")
+            fi
+          done
+
+          if [ "${#updated_apps[@]}" -eq 0 ] || git diff --quiet README.md; then
+            echo "[*] No README changes needed."
+            exit 0
+          fi
+
+          joined=$(IFS=', '; echo "${updated_apps[*]}")
+          git add README.md
+          git commit -m "chore(readme): update build metadata for ${joined} [skip ci]"
+          pushed=0
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "[+] Successfully pushed README metadata for: ${joined}"
+              pushed=1
+              break
+            fi
+            echo "[!] Push failed (attempt $i/5), rebasing and retrying..."
+            git pull --rebase origin main
+            sleep $((i * 2))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "[-] Failed to push README metadata after 5 attempts."
+            exit 1
+          fi
+
+      - name: Write build summary
+        if: always()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          {
+            echo "### Build Summary"
+            echo ""
+            apks=(./release/*.apk)
+            echo "- **Matrix result:** \`${{ needs.patch_morphe.result }}\`"
+            echo "- **APKs published:** ${#apks[@]}"
+            meta_files=(./release/metadata/*.env)
+            if [ "${#meta_files[@]}" -gt 0 ]; then
+              echo ""
+              echo "| App | Base Version | Patch Version | Built At |"
+              echo "| :--- | :--- | :--- | :--- |"
+              for mf in "${meta_files[@]}"; do
+                APP_NAME="" APP_VERSION="" PATCH_VERSION="" BUILD_TIME=""
+                # shellcheck disable=SC1090
+                source "$mf"
+                echo "| ${APP_NAME:-$(basename "$mf" .env)} | \`${APP_VERSION:-unknown}\` | \`${PATCH_VERSION:-unknown}\` | \`${BUILD_TIME:-unknown}\` |"
+              done
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if any build job failed
+        if: always() && (needs.patch_morphe.result != 'success' || steps.check-apks.outputs.has_apks != 'true')
+        shell: bash
+        run: |
+          echo "[-] One or more app builds failed (matrix result: ${{ needs.patch_morphe.result }})."
+          exit 1

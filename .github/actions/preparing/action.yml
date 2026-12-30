@@ -37,30 +37,42 @@ runs:
         usque socks -b 127.0.0.1 -p 9099 &
         sleep 5
         curl -x socks5://127.0.0.1:9099 -s -o /dev/null -w "%{http_code}" https://www.google.com && echo "[+] usque SOCKS5 proxy is ready" || echo "[-] usque proxy failed"
-    - name: Start FlareSolverr
-      shell: bash
-      run: |
-        docker run -d --name flaresolverr -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest
-        echo "[*] Waiting for FlareSolverr to start..."
-        for i in $(seq 1 30); do
-          if curl -s http://localhost:8191/ > /dev/null 2>&1; then
-            echo "[+] FlareSolverr is ready."
-            break
-          fi
-          sleep 2
-        done
     - name: Start CloudflareBypassForScraping
       shell: bash
       run: |
-        docker run -d --name cloudflarebypass -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
+        docker run -d --name cloudflarebypass --restart unless-stopped -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
         echo "[*] Waiting for CloudflareBypassForScraping to start..."
+        ready=0
         for i in $(seq 1 30); do
-          if curl -s http://localhost:8000/ > /dev/null 2>&1; then
+          if curl -fsS --max-time 3 http://localhost:8000/ > /dev/null 2>&1; then
             echo "[+] CloudflareBypassForScraping is ready."
+            ready=1
             break
           fi
           sleep 2
         done
+        if [ "$ready" -ne 1 ]; then
+          echo "[!] CloudflareBypassForScraping did not become ready in time."
+          docker logs --tail 50 cloudflarebypass || true
+        fi
+    - name: Start FlareSolverr
+      shell: bash
+      run: |
+        docker run -d --name flaresolverr --restart unless-stopped -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest
+        echo "[*] Waiting for FlareSolverr to start..."
+        ready=0
+        for i in $(seq 1 30); do
+          if curl -fsS --max-time 3 http://localhost:8191/ > /dev/null 2>&1; then
+            echo "[+] FlareSolverr is ready."
+            ready=1
+            break
+          fi
+          sleep 2
+        done
+        if [ "$ready" -ne 1 ]; then
+          echo "[!] FlareSolverr did not become ready in time."
+          docker logs --tail 50 flaresolverr || true
+        fi
     - name: Set up Python
       if: inputs.install_python_deps == 'true'
       uses: actions/setup-python@v6

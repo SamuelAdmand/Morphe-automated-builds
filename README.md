@@ -1,250 +1,223 @@
 <div align="center">
 
 # ⚡ Morphe Automated Builds
-### Curated, Ad-Free & Enhanced Android Apps by [Samuel Admand](https://github.com/SamuelAdmand)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/SamuelAdmand/Morphe-automated-builds/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Automated%20Builds)](https://github.com/SamuelAdmand/Morphe-automated-builds/actions)
-[![Latest Release](https://img.shields.io/github/v/release/SamuelAdmand/Morphe-automated-builds?style=for-the-badge&logo=github&color=blue&label=Latest%20Release)](../../releases/tag/all)
-[![Powered by Morphe](https://img.shields.io/badge/Engine-Morphe%20Patcher-6366f1?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MorpheApp)
-[![Platform](https://img.shields.io/badge/Platform-Android%208.0+-3DDC84?style=for-the-badge&logo=android&logoColor=white)](../../releases/tag/all)
+**Ad-free, enhanced Android APKs built automatically with [Morphe](https://github.com/MorpheApp).**
 
-<p align="center">
-  <b>High-performance, automated daily builds of your essential Android applications.</b><br>
-  Built clean with the modern <b>Morphe</b> patching engine. No bloat, no clutter, pure enhancement.
-</p>
+[![Automated Builds](https://img.shields.io/github/actions/workflow/status/SamuelAdmand/Morphe-automated-builds/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Builds)](https://github.com/SamuelAdmand/Morphe-automated-builds/actions)
+[![Latest Release](https://img.shields.io/github/v/release/SamuelAdmand/Morphe-automated-builds?style=flat-square&logo=github&color=blue&label=Release)](../../releases/tag/all)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0+-3DDC84?style=flat-square&logo=android&logoColor=white)](../../releases/tag/all)
 
-[✨ Supported Apps](#-supported-apps) • [🎧 Audio Whitelist Builds](#-oneplus--oppo--realme-audio-enhancement) • [🔑 MicroG Setup](#-prerequisites--microg) • [⚙️ How It Works](#️-automated-pipeline)
-
----
+**Quick Jump:** [Apps](#-apps-at-a-glance) • [Downloads](#-downloads) • [Audio Whitelist](#-audio-whitelist) • [MicroG](#-microg-setup) • [Pipeline](#️-how-it-works)
 
 </div>
 
-## 📱 Supported Apps
-
-| App | Base App Version | Patch Version | Last Updated | Highlights | Direct Download |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **YouTube** | `v21.35.448` <!-- app-version:youtube --> | `Morphe v2.6.0` <!-- patch-version:youtube --> | `2026-12-14 16:15 UTC` <!-- timestamp:youtube --> | Ad blocking, SponsorBlock, Return Dislike, Background Play, AMOLED | [Jump to Downloads](#1--youtube) |
-| **YouTube (Audio Whitelist)** | `v21.35.448` <!-- app-version:youtube-whitelist --> | `Morphe v2.6.0` <!-- patch-version:youtube-whitelist --> | `2026-12-14 16:15 UTC` <!-- timestamp:youtube-whitelist --> | Renamed packages to unlock system Dolby Atmos & Dirac audio engines | [Jump to Downloads](#-oneplus--oppo--realme-audio-enhancement) |
-| **YouTube Music** | `v9.35.54` <!-- app-version:youtube-music --> | `Morphe v2.8.0` <!-- patch-version:youtube-music --> | `2026-12-30 07:02 UTC` <!-- timestamp:youtube-music --> | Audio ad blocking, background playback, lossless audio support | [Jump to Downloads](#2--youtube-music) |
-| **YouTube Music (Audio Whitelist)** | `v9.35.54` <!-- app-version:youtube-music-whitelist --> | `Morphe v2.8.0` <!-- patch-version:youtube-music-whitelist --> | `2026-12-30 07:02 UTC` <!-- timestamp:youtube-music-whitelist --> | Renamed packages to unlock system Dolby Atmos & Dirac audio engines | [Jump to Downloads](#-oneplus--oppo--realme-audio-enhancement) |
-| **Instagram** | `v456.0.0.53.78` <!-- app-version:instagram --> | `Piko v3.12.0` <!-- patch-version:instagram --> | `2026-12-14 01:16 UTC` <!-- timestamp:instagram --> | Ad-free feed/reels, ghost mode, high-quality media download | [Jump to Downloads](#3--instagram) |
-| **Reddit** | `v2026.40.0` <!-- app-version:reddit --> | `Morphe v2.6.0` <!-- patch-version:reddit --> | `2026-12-14 16:11 UTC` <!-- timestamp:reddit --> | Zero promoted ads, clean UI, video downloader, unlocked fonts | [Jump to Downloads](#4--reddit) |
-| **Gboard** | `v18.8.3.1022711984` <!-- app-version:gboard --> | `Gboard Patches v5.1.0` <!-- patch-version:gboard --> | `2026-12-14 16:10 UTC` <!-- timestamp:gboard --> | Web Clipboard, long-press editing, symbols, calculator, custom themes, feature unlocks | [Jump to Downloads](#5--gboard) |
-
 ---
 
-## 🚀 App Directory & Download Links
+## 📱 Apps at a Glance
 
-### 1. 🎬 YouTube
+> **Tip:** Most modern Android phones need **ARM64**.  
+> **YouTube** and **YouTube Music** require [MicroG RE](#-microg-setup) for Google sign-in.
 
-> 🕒 **Last Updated:** `2026-12-14 16:15 UTC` <!-- section-timestamp:youtube --> • 📦 **Base App Version:** `v21.35.448` <!-- section-app-version:youtube --> • 🧩 **Patch Version:** `Morphe v2.6.0` <!-- section-patch-version:youtube -->
-
-Customized YouTube client with all modern quality-of-life enhancements.
-
-> **Key Features:** Background playback, ad blocking, SponsorBlock skip segments, Return YouTube Dislike, swipe volume/brightness gestures, custom playback speeds, and pure AMOLED black theme.
-
-| Architecture | Download Link | File Size / Format |
+| App | Version & Patch | Updated |
 | :--- | :--- | :--- |
-| **All Architectures (Universal)** | [📥 youtube-morphe.apk](../../releases/download/all/youtube-morphe.apk) | Standalone APK |
-| **Arm64-v8a** (Most Modern Phones) | [📥 youtube-arm64-v8a-morphe.apk](../../releases/download/all/youtube-arm64-v8a-morphe.apk) | Optimized APK |
-| **Armeabi-v7a** (Older 32-bit Devices) | [📥 youtube-armeabi-v7a-morphe.apk](../../releases/download/all/youtube-armeabi-v7a-morphe.apk) | Standalone APK |
-| **x86** (Emulators / Android PCs) | [📥 youtube-x86-morphe.apk](../../releases/download/all/youtube-x86-morphe.apk) | Standalone APK |
-| **x86_64** (64-bit Emulators / ChromeOS) | [📥 youtube-x86_64-morphe.apk](../../releases/download/all/youtube-x86_64-morphe.apk) | Standalone APK |
-
-*Note: Requires [MicroG RE](#-prerequisites--microg) installed to sign in to your Google account.*
-
----
-
-### 2. 🎵 YouTube Music
-
-> 🕒 **Last Updated:** `2026-12-30 07:02 UTC` <!-- section-timestamp:youtube-music --> • 📦 **Base App Version:** `v9.35.54` <!-- section-app-version:youtube-music --> • 🧩 **Patch Version:** `Morphe v2.8.0` <!-- section-patch-version:youtube-music -->
-
-Ad-free music streaming with background playback and unrestricted playback queue controls.
-
-> **Key Features:** Background audio playback with screen off, audio and video ads removed, permanent audio-only toggle, remembered repeat/shuffle states, and custom branding.
-
-#### Standard Package (`com.google.android.apps.youtube.music`)
-
-| Architecture | Download Link |
-| :--- | :--- |
-| **Arm64-v8a** (Recommended) | [📥 youtube-music-arm64-v8a-morphe.apk](../../releases/download/all/youtube-music-arm64-v8a-morphe.apk) |
-| **Armeabi-v7a** (Older Devices) | [📥 youtube-music-armeabi-v7a-morphe.apk](../../releases/download/all/youtube-music-armeabi-v7a-morphe.apk) |
+| [**YouTube**](#-youtube) | `v21.35.448` <!-- app-version:youtube --><br>`Morphe v2.6.0` <!-- patch-version:youtube --> | `2026-12-14 16:15 UTC` <!-- timestamp:youtube --> |
+| [**YouTube (Whitelist)**](#-audio-whitelist) | `v21.35.448` <!-- app-version:youtube-whitelist --><br>`Morphe v2.6.0` <!-- patch-version:youtube-whitelist --> | `2026-12-14 16:15 UTC` <!-- timestamp:youtube-whitelist --> |
+| [**YouTube Music**](#-youtube-music) | `v9.35.54` <!-- app-version:youtube-music --><br>`Morphe v2.6.0` <!-- patch-version:youtube-music --> | `2026-12-14 16:13 UTC` <!-- timestamp:youtube-music --> |
+| [**YT Music (Whitelist)**](#-audio-whitelist) | `v9.35.54` <!-- app-version:youtube-music-whitelist --><br>`Morphe v2.6.0` <!-- patch-version:youtube-music-whitelist --> | `2026-12-14 16:13 UTC` <!-- timestamp:youtube-music-whitelist --> |
+| [**Instagram**](#-instagram) | `v456.0.0.53.78` <!-- app-version:instagram --><br>`Piko v3.12.0` <!-- patch-version:instagram --> | `2026-12-14 01:16 UTC` <!-- timestamp:instagram --> |
+| [**Reddit**](#-reddit) | `v2026.40.0` <!-- app-version:reddit --><br>`Morphe v2.6.0` <!-- patch-version:reddit --> | `2026-12-14 16:11 UTC` <!-- timestamp:reddit --> |
+| [**Gboard**](#-gboard) | `v18.8.3.1022711984` <!-- app-version:gboard --><br>`Gboard Patches v5.1.0` <!-- patch-version:gboard --> | `2026-12-14 16:10 UTC` <!-- timestamp:gboard --> |
 
 ---
 
-### 🎧 OnePlus / Oppo / Realme Audio Enhancement
-#### *Whitelisted Package Builds for System Dolby Atmos, Dirac & O-Reality*
+## 📥 Downloads
 
-<<<<<<< HEAD
-> 🕒 **Last Updated:** `2026-12-30 07:02 UTC` <!-- section-timestamp:youtube-music-whitelist --> • 📦 **Base App Version:** `v9.35.54` <!-- section-app-version:youtube-music-whitelist --> • 🧩 **Patch Version:** `Morphe v2.8.0` <!-- section-patch-version:youtube-music-whitelist -->
-=======
-> 🕒 **Last Updated:** `2026-12-30 07:02 UTC` <!-- section-timestamp:youtube-music-whitelist --> • 📦 **Base App Version:** `v21.16.256` / `v9.15.51` • 🧩 **Patch Version:** `Morphe v2.6.0` <!-- section-patch-version:youtube-whitelist -->
->>>>>>> e7cd905 (feat(youtube): add OnePlus/Oppo audio whitelist package variants)
+### 🎬 YouTube
 
-> [!TIP]
-> ### 💡 Why do these builds exist?
-> On **OnePlus**, **Oppo**, **Realme**, and **ColorOS / OxygenOS** devices, hardware-level audio processing (such as **Dolby Atmos**, **Dirac Audio Tuner**, and **O-Reality Audio Equalizers**) is hard-coded to only trigger when the active media player matches an internal system whitelist.
->
-> Standard YouTube and YouTube Music do **not** trigger these hardware DSPs.
-> 
-> These specialized builds use Morphe's app cloning engine to re-target **YouTube** and **YouTube Music** under whitelisted package identities. Once installed, your device's audio settings immediately recognize the app, providing **full system equalizer effects, spatial audio, and Dolby Atmos audio enhancements!**
+**App:** `v21.35.448` <!-- section-app-version:youtube --> • **Patch:** `Morphe v2.6.0` <!-- section-patch-version:youtube -->  
+**Updated:** `2026-12-14 16:15 UTC` <!-- section-timestamp:youtube -->
 
-<details open>
-<summary><b>🎬 Click to view YouTube Whitelisted Package Downloads</b></summary>
-<br>
-
-#### 1. QQ Music Identity (`com.tencent.qqmusic`)
-*Triggers Dirac Audio & Dolby Atmos on virtually all ColorOS & OxygenOS releases.*
-| Architecture | Direct APK Download |
+| Build | APK |
 | :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-arm64-v8a-qqmusic-morphe.apk](../../releases/download/all/youtube-arm64-v8a-qqmusic-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-armeabi-v7a-qqmusic-morphe.apk](../../releases/download/all/youtube-armeabi-v7a-qqmusic-morphe.apk) |
+| **ARM64** *(Recommended)* | [📥 Download](../../releases/download/all/youtube-arm64-v8a-morphe.apk) |
+| **Universal** *(All CPUs)* | [📥 Download](../../releases/download/all/youtube-morphe.apk) |
+| **ARMv7** *(Older 32-bit)* | [📥 Download](../../releases/download/all/youtube-armeabi-v7a-morphe.apk) |
+| **x86_64** *(ChromeOS / Emu)* | [📥 Download](../../releases/download/all/youtube-x86_64-morphe.apk) |
+| **x86** *(32-bit Emulator)* | [📥 Download](../../releases/download/all/youtube-x86-morphe.apk) |
 
-#### 2. Kugou Lite Identity (`com.kugou.android.lite`)
-*Secondary audio whitelist profile with low-overhead system equalizer hooks.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-arm64-v8a-kugou-lite-morphe.apk](../../releases/download/all/youtube-arm64-v8a-kugou-lite-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-armeabi-v7a-kugou-lite-morphe.apk](../../releases/download/all/youtube-armeabi-v7a-kugou-lite-morphe.apk) |
+<details>
+<summary><b>✨ Features & notes</b></summary>
 
-#### 3. Kugou Standard Identity (`com.kugou.android`)
-*Primary Kugou audio whitelist profile for ColorOS, OxygenOS, and RealmeUI.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-arm64-v8a-kugou-morphe.apk](../../releases/download/all/youtube-arm64-v8a-kugou-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-armeabi-v7a-kugou-morphe.apk](../../releases/download/all/youtube-armeabi-v7a-kugou-morphe.apk) |
-
-#### 4. Kugou Viper Identity (`com.kugou.viper`)
-*Targeted for devices supporting Viper / Dirac HD hardware sound processing.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-arm64-v8a-kugou-viper-morphe.apk](../../releases/download/all/youtube-arm64-v8a-kugou-viper-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-armeabi-v7a-kugou-viper-morphe.apk](../../releases/download/all/youtube-armeabi-v7a-kugou-viper-morphe.apk) |
-
-</details>
-
-<details open>
-<summary><b>🎵 Click to view YouTube Music Whitelisted Package Downloads</b></summary>
-<br>
-
-#### 1. QQ Music Identity (`com.tencent.qqmusic`)
-*Triggers Dirac Audio & Dolby Atmos on virtually all ColorOS & OxygenOS releases.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-music-arm64-v8a-qqmusic-morphe.apk](../../releases/download/all/youtube-music-arm64-v8a-qqmusic-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-music-armeabi-v7a-qqmusic-morphe.apk](../../releases/download/all/youtube-music-armeabi-v7a-qqmusic-morphe.apk) |
-
-#### 2. Kugou Lite Identity (`com.kugou.android.lite`)
-*Secondary audio whitelist profile with low-overhead system equalizer hooks.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-music-arm64-v8a-kugou-lite-morphe.apk](../../releases/download/all/youtube-music-arm64-v8a-kugou-lite-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-music-armeabi-v7a-kugou-lite-morphe.apk](../../releases/download/all/youtube-music-armeabi-v7a-kugou-lite-morphe.apk) |
-
-#### 3. Kugou Standard Identity (`com.kugou.android`)
-*Primary Kugou audio whitelist profile for ColorOS, OxygenOS, and RealmeUI.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-music-arm64-v8a-kugou-morphe.apk](../../releases/download/all/youtube-music-arm64-v8a-kugou-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-music-armeabi-v7a-kugou-morphe.apk](../../releases/download/all/youtube-music-armeabi-v7a-kugou-morphe.apk) |
-
-#### 4. Kugou Viper Identity (`com.kugou.viper`)
-*Targeted for devices supporting Viper / Dirac HD hardware sound processing.*
-| Architecture | Direct APK Download |
-| :--- | :--- |
-| **Arm64-v8a** | [📥 youtube-music-arm64-v8a-kugou-viper-morphe.apk](../../releases/download/all/youtube-music-arm64-v8a-kugou-viper-morphe.apk) |
-| **Armeabi-v7a** | [📥 youtube-music-armeabi-v7a-kugou-viper-morphe.apk](../../releases/download/all/youtube-music-armeabi-v7a-kugou-viper-morphe.apk) |
+- Ad blocking, SponsorBlock, and Return YouTube Dislike
+- Background playback, swipe volume/brightness gestures, custom playback speeds, and AMOLED black theme
+- Requires [**MicroG RE**](#-microg-setup) to sign in to your Google account
 
 </details>
 
 ---
 
-### 3. 📸 Instagram
+### 🎵 YouTube Music
 
-> 🕒 **Last Updated:** `2026-12-14 01:16 UTC` <!-- section-timestamp:instagram --> • 📦 **Base App Version:** `v456.0.0.53.78` <!-- section-app-version:instagram --> • 🧩 **Patch Version:** `Piko v3.12.0` <!-- section-patch-version:instagram -->
+**App:** `v9.35.54` <!-- section-app-version:youtube-music --> • **Patch:** `Morphe v2.6.0` <!-- section-patch-version:youtube-music -->  
+**Updated:** `2026-12-14 16:13 UTC` <!-- section-timestamp:youtube-music -->
 
-Enhanced Instagram client built with the Morphe MPP pipeline.
+| Build | APK |
+| :--- | :--- |
+| **ARM64** *(Recommended)* | [📥 Download](../../releases/download/all/youtube-music-arm64-v8a-morphe.apk) |
+| **ARMv7** *(Older 32-bit)* | [📥 Download](../../releases/download/all/youtube-music-armeabi-v7a-morphe.apk) |
 
-> **Key Features:** Complete ad removal (sponsored posts, stories ads, and suggested reel ads removed), Ghost Mode (view direct messages and watch stories without read receipts), direct high-resolution video and photo downloads, and full AMOLED dark mode.
+<details>
+<summary><b>✨ Features & notes</b></summary>
 
-| Architecture | Direct APK Download | Format |
-| :--- | :--- | :--- |
-| **Arm64-v8a** | [📥 instagram-arm64-v8a-morphe.apk](../../releases/download/all/instagram-arm64-v8a-morphe.apk) | Standalone APK |
+- Audio and video ads removed with screen-off background playback
+- Permanent audio-only toggle, remembered repeat/shuffle states, and custom branding
+- Requires [**MicroG RE**](#-microg-setup) to sign in to your Google account
 
----
-
-### 4. 🤖 Reddit
-
-> 🕒 **Last Updated:** `2026-12-14 16:11 UTC` <!-- section-timestamp:reddit --> • 📦 **Base App Version:** `v2026.40.0` <!-- section-app-version:reddit --> • 🧩 **Patch Version:** `Morphe v2.6.0` <!-- section-patch-version:reddit -->
-
-Distraction-free, high-speed Reddit experience.
-
-> **Key Features:** Promoted ads completely hidden, tracking parameters stripped from shared links, native video download button, and sanitized UI.
-
-| Architecture | Direct APK Download | Format |
-| :--- | :--- | :--- |
-| **All Architectures (Universal)** | [📥 reddit-morphe.apk](../../releases/download/all/reddit-morphe.apk) | Standalone APK |
-| **Arm64-v8a** | [📥 reddit-arm64-v8a-morphe.apk](../../releases/download/all/reddit-arm64-v8a-morphe.apk) | Optimized APK |
+</details>
 
 ---
 
-### 5. ⌨️ Gboard
+### 🎧 Audio Whitelist
 
-> 🕒 **Last Updated:** `2026-12-14 16:10 UTC` <!-- section-timestamp:gboard --> • 📦 **Base App Version:** `v18.8.3.1022711984` <!-- section-app-version:gboard --> • 🧩 **Patch Version:** `Gboard Patches v5.1.0` <!-- section-patch-version:gboard -->
+*Special cloned builds for **OnePlus, Oppo, and Realme** (OxygenOS / ColorOS / RealmeUI) devices to unlock system **Dolby Atmos**, **Dirac**, and **O-Reality** equalizers.*
 
-Patched Google Keyboard (Gboard) powered by **[jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches)** with practical productivity upgrades, developer tools, custom themes, and Taiwan-focused Zhuyin enhancements.
+**YT:** `v21.35.448` <!-- section-app-version:youtube-whitelist --> • `Morphe v2.6.0` <!-- section-patch-version:youtube-whitelist --> • `2026-12-14 16:15 UTC` <!-- section-timestamp:youtube-whitelist -->  
+**YT Music:** `v9.35.54` <!-- section-app-version:youtube-music-whitelist --> • `Morphe v2.6.0` <!-- section-patch-version:youtube-music-whitelist --> • `2026-12-14 16:13 UTC` <!-- section-timestamp:youtube-music-whitelist -->
 
-> **Key Features:** Web Clipboard (LAN PC-to-phone clipboard sync), Long-Press Editing Shortcuts (Select All, Undo, Cut, Copy, Paste, Redo), Toolbar Editing Buttons, Inline Simple Calculator, Custom Theme ZIP imports, Incognito Mode Toggle, Custom Symbols tab, and Gboard hidden feature unlocks (AI Writing Tools, Advanced Voice Typing, OCR / Scan Text, Key Shape Selection, Flag Editor & Developer Options).
+<details>
+<summary><b>💡 Why do these builds exist?</b></summary>
 
-| Architecture | Direct APK Download | Format |
-| :--- | :--- | :--- |
-| **Arm64-v8a** | [📥 gboard-arm64-v8a-morphe.apk](../../releases/download/all/gboard-arm64-v8a-morphe.apk) | Standalone APK (patched from official App Bundle) |
+On OnePlus, Oppo, and Realme devices, hardware audio processing (Dolby Atmos, Dirac Audio Tuner, O-Reality) only activates for apps on an internal system whitelist. Standard YouTube and YouTube Music are excluded.
+
+These builds clone YouTube and YouTube Music under whitelisted package names so your phone's audio equalizer automatically engages during playback.
+
+</details>
+
+<details>
+<summary><b>🎬 YouTube Whitelist APKs</b></summary>
+
+| Package Identity | ARM64 | ARMv7 |
+| :--- | :---: | :---: |
+| **QQ Music**<br><sub>`com.tencent.qqmusic`</sub> | [📥](../../releases/download/all/youtube-arm64-v8a-qqmusic-morphe.apk) | [📥](../../releases/download/all/youtube-armeabi-v7a-qqmusic-morphe.apk) |
+| **Kugou Lite**<br><sub>`com.kugou.android.lite`</sub> | [📥](../../releases/download/all/youtube-arm64-v8a-kugou-lite-morphe.apk) | [📥](../../releases/download/all/youtube-armeabi-v7a-kugou-lite-morphe.apk) |
+| **Kugou**<br><sub>`com.kugou.android`</sub> | [📥](../../releases/download/all/youtube-arm64-v8a-kugou-morphe.apk) | [📥](../../releases/download/all/youtube-armeabi-v7a-kugou-morphe.apk) |
+| **Kugou Viper**<br><sub>`com.kugou.viper`</sub> | [📥](../../releases/download/all/youtube-arm64-v8a-kugou-viper-morphe.apk) | [📥](../../releases/download/all/youtube-armeabi-v7a-kugou-viper-morphe.apk) |
+
+</details>
+
+<details>
+<summary><b>🎵 YouTube Music Whitelist APKs</b></summary>
+
+| Package Identity | ARM64 | ARMv7 |
+| :--- | :---: | :---: |
+| **QQ Music**<br><sub>`com.tencent.qqmusic`</sub> | [📥](../../releases/download/all/youtube-music-arm64-v8a-qqmusic-morphe.apk) | [📥](../../releases/download/all/youtube-music-armeabi-v7a-qqmusic-morphe.apk) |
+| **Kugou Lite**<br><sub>`com.kugou.android.lite`</sub> | [📥](../../releases/download/all/youtube-music-arm64-v8a-kugou-lite-morphe.apk) | [📥](../../releases/download/all/youtube-music-armeabi-v7a-kugou-lite-morphe.apk) |
+| **Kugou**<br><sub>`com.kugou.android`</sub> | [📥](../../releases/download/all/youtube-music-arm64-v8a-kugou-morphe.apk) | [📥](../../releases/download/all/youtube-music-armeabi-v7a-kugou-morphe.apk) |
+| **Kugou Viper**<br><sub>`com.kugou.viper`</sub> | [📥](../../releases/download/all/youtube-music-arm64-v8a-kugou-viper-morphe.apk) | [📥](../../releases/download/all/youtube-music-armeabi-v7a-kugou-viper-morphe.apk) |
+
+</details>
 
 ---
 
-## 🔑 Prerequisites & MicroG
+### 📸 Instagram
 
-If you use **YouTube** or **YouTube Music**, Google services authentication requires a lightweight GmsCore provider.
+**App:** `v456.0.0.53.78` <!-- section-app-version:instagram --> • **Patch:** `Piko v3.12.0` <!-- section-patch-version:instagram -->  
+**Updated:** `2026-12-14 01:16 UTC` <!-- section-timestamp:instagram -->
+
+| Build | APK |
+| :--- | :--- |
+| **ARM64** *(Standalone)* | [📥 Download](../../releases/download/all/instagram-arm64-v8a-morphe.apk) |
+
+<details>
+<summary><b>✨ Features</b></summary>
+
+- Removes feed, story, and reel ads
+- Ghost Mode (view DMs and stories without read receipts)
+- High-resolution media downloads and AMOLED dark mode
+
+</details>
+
+---
+
+### 🤖 Reddit
+
+**App:** `v2026.40.0` <!-- section-app-version:reddit --> • **Patch:** `Morphe v2.6.0` <!-- section-patch-version:reddit -->  
+**Updated:** `2026-12-14 16:11 UTC` <!-- section-timestamp:reddit -->
+
+| Build | APK |
+| :--- | :--- |
+| **ARM64** *(Recommended)* | [📥 Download](../../releases/download/all/reddit-arm64-v8a-morphe.apk) |
+| **Universal** *(All CPUs)* | [📥 Download](../../releases/download/all/reddit-morphe.apk) |
+
+<details>
+<summary><b>✨ Features</b></summary>
+
+- Hides promoted ads and sanitizes shared tracking links
+- Built-in video download button and cleaner interface
+
+</details>
+
+---
+
+### ⌨️ Gboard
+
+**App:** `v18.8.3.1022711984` <!-- section-app-version:gboard --> • **Patch:** `Gboard Patches v5.1.0` <!-- section-patch-version:gboard -->  
+**Updated:** `2026-12-14 16:10 UTC` <!-- section-timestamp:gboard -->
+
+| Build | APK |
+| :--- | :--- |
+| **ARM64** *(Standalone)* | [📥 Download](../../releases/download/all/gboard-arm64-v8a-morphe.apk) |
+
+<details>
+<summary><b>✨ Features</b></summary>
+
+- Web Clipboard (LAN PC-to-phone sync), long-press editing shortcuts, toolbar edit buttons, and inline calculator
+- Custom theme ZIP imports, incognito toggle, and custom symbols tab
+- Unlocks hidden Gboard features (AI writing tools, advanced voice typing, OCR, key shapes, flag editor)
+
+</details>
+
+---
+
+## 🔑 MicroG Setup
+
+**YouTube** and **YouTube Music** need **MicroG RE** to sign in with Google:
 
 > [!IMPORTANT]
-> Install **MicroG RE** before opening YouTube or YouTube Music:
-> 
 > 👉 **[Download MicroG RE (Latest Release)](https://github.com/MorpheApp/MicroG-RE/releases/latest)**
 >
-> 1. Download and install `microg-re.apk`.
-> 2. Open MicroG settings, disable battery optimization for MicroG, and sign in with your Google account.
-> 3. Launch YouTube or YouTube Music. Your playlists, history, and subscriptions will sync automatically.
+> 1. Install the MicroG RE APK.
+> 2. Open MicroG settings, disable battery optimization for it, and sign in.
+> 3. Open YouTube or YouTube Music — your account will sync automatically.
 
 ---
 
-## ⚙️ Automated Pipeline
+## ⚙️ How It Works
 
 ```mermaid
-flowchart LR
-    A[30-Min Cron / Push] --> B{Check Upstream Releases}
-    B -->|New Morphe / Piko / Gboard Patch| C[Download Base Clean APK / Bundle]
-    B -->|No Changes| D[Skip Build]
-    C --> E[Morphe Desktop Patcher]
-    E --> F[Inject Custom Package Whitelists]
-    F --> G[Auto Sign with Release Key]
-    G --> H[Publish to Release 'all']
+flowchart TD
+    A["Every 30 min (GitHub Actions)"] --> B{"New upstream patch?"}
+    B -->|Yes| C["Rebuild affected apps only"]
+    B -->|No| D["Skip build"]
+    C --> E["Verify downloaded APK / bundle"]
+    E --> F["Patch & sign with Morphe CLI"]
+    F --> G["Publish to rolling release 'all'"]
+    G --> H["Update README metadata"]
 ```
 
-- **Real-Time Automated Checks:** Automated GitHub Actions monitor upstream `MorpheApp`, `crimera`, and `jasonwu1994` repositories every 30 minutes for new patches and rebuilds automatically.
-
-- **Safe & Clean:** Source APKs and App Bundles are fetched directly from trusted APKMirror mirrors and verified with clean checksums before patching.
-- **Single Rolling Release:** All builds are published under the unified [`all`](../../releases/tag/all) release tag so your download URLs never break.
-
----
-
-## 🌟 Credits & Acknowledgments
-
-- **[Morphe](https://github.com/MorpheApp)** — Modern Android bytecode patching engine, desktop CLI, and core patches.
-- **[Piko](https://github.com/crimera/piko)** — Morphe-compatible patch bundle for Instagram.
-- **[Gboard Patches](https://github.com/jasonwu1994/Gboard-patches)** — Morphe-compatible patch bundle for Gboard by [jasonwu1994](https://github.com/jasonwu1994).
-- **[MicroG](https://github.com/MorpheApp/MicroG-RE)** — Open-source Google Play Services re-implementation.
+- **Selective Checks:** Monitors `MorpheApp`, `crimera/piko`, and `jasonwu1994/Gboard-patches` every 30 minutes using authenticated GitHub API calls and rebuilds only outdated apps.
+- **Verified Builds:** Every downloaded APK/bundle, merged split, and patched output is validated before publishing so failed builds never overwrite good releases or README timestamps.
+- **Single Rolling Release:** All APKs live under [`all`](../../releases/tag/all) so direct download links stay stable.
 
 ---
+
+## 🌟 Credits
+
+- **[Morphe](https://github.com/MorpheApp)** — Patching engine, CLI, and core patches
+- **[Piko](https://github.com/crimera/piko)** — Instagram patches
+- **[Gboard Patches](https://github.com/jasonwu1994/Gboard-patches)** — Gboard patches by jasonwu1994
+- **[MicroG RE](https://github.com/MorpheApp/MicroG-RE)** — Google Play Services re-implementation
 
 <div align="center">
   <sub>Maintained by <b><a href="https://github.com/SamuelAdmand">Samuel Admand</a></b> • Built with GitHub Actions</sub>
